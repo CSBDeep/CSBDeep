@@ -5,7 +5,7 @@ from six.moves import range, zip, map, reduce, filter
 import numpy as np
 import pytest
 from csbdeep.data import NoNormalizer, PercentileNormalizer, NoResizer, PadAndCropResizer
-from csbdeep.utils import normalize_minmse
+from csbdeep.utils import choice, normalize_minmse
 from csbdeep.internals.predict import tile_iterator_1d, tile_iterator, total_n_tiles
 from csbdeep.internals.train import RollingSequence
 
@@ -76,6 +76,12 @@ def test_normalizer(axes):
         w_pmin, w_pmax = _percentile(w,pmin), _percentile(w,pmax)
         assert np.allclose(u_pmin,w_pmin) and np.allclose(u_pmax,w_pmax)
 
+
+
+def test_choice_array_without_replacement():
+    population = np.arange(12).reshape(4, 3)
+    sample = choice(population, k=4, replace=False)
+    assert sorted(map(tuple, sample)) == list(map(tuple, population))
 
 
 def test_normalize_minmse():
