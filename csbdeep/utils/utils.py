@@ -266,6 +266,9 @@ def choice(population, k=1, replace=True):
                 return random.choices(population, k=k)
             else:
                 # sample without replacement
+                if isinstance(population, np.ndarray):
+                    indices = random.sample(range(len(population)), k=k)
+                    return [population[i] for i in indices]
                 return random.sample(population, k=k)
         finally:
             # restore state of 'random'
