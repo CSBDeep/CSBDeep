@@ -125,8 +125,9 @@ class PercentileNormalizer(Normalizer):
         """
         self.axes_before = axes_check_and_normalize(axes,x.ndim)
         axis = tuple(d for d,a in enumerate(self.axes_before) if a != 'C')
-        self.mi = np.percentile(x,self.pmin,axis=axis,keepdims=True).astype(self.dtype,copy=False)
-        self.ma = np.percentile(x,self.pmax,axis=axis,keepdims=True).astype(self.dtype,copy=False)
+        self.mi, self.ma = np.percentile(
+            x, (self.pmin, self.pmax), axis=axis, keepdims=True
+        ).astype(self.dtype, copy=False)
         return normalize_mi_ma(x, self.mi, self.ma, dtype=self.dtype, **self.kwargs)
 
     def after(self, mean, scale, axes):
