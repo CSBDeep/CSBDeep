@@ -459,6 +459,8 @@ def create_patches_reduced_target(
 # Misc
 
 def shuffle_inplace(*arrs,**kwargs):
+    if len({len(a) for a in arrs}) > 1:
+        raise ValueError("All arrays must have the same length for paired shuffling.")
     seed = kwargs.pop('seed', None)
     if seed is None:
         rng = np.random
