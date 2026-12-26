@@ -39,8 +39,9 @@ def load_json(fpath):
 
 
 def save_json(data,fpath,**kwargs):
+    encoded = json.dumps(data, **kwargs)
     with open(fpath,'w') as f:
-        f.write(json.dumps(data,**kwargs))
+        f.write(encoded)
 
 
 ###
