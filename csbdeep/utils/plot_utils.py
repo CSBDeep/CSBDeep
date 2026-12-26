@@ -150,6 +150,9 @@ def to_color(arr, pmin=1, pmax=99.8, gamma=1., colors=((0, 1, 0), (1, 0, 1), (0,
     arr_norm = (1. * arr - mi) / (ma - mi + eps)
 
 
+    if gamma != 1:
+        arr_norm = np.maximum(arr_norm, 0) ** gamma
+
     for i_stack, col_stack in enumerate(colors):
         if i_stack >= len(arr):
             break
