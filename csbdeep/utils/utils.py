@@ -55,6 +55,9 @@ def normalize(x, pmin=3, pmax=99.8, axis=None, clip=False, eps=1e-20, dtype=np.f
 
 
 def normalize_mi_ma(x, mi, ma, clip=False, eps=1e-20, dtype=np.float32):
+    half = dtype is not None and np.dtype(dtype) == np.float16
+    if half:
+        dtype = np.float32
     if dtype is not None:
         x   = x.astype(dtype,copy=False)
         mi  = dtype(mi) if np.isscalar(mi) else mi.astype(dtype,copy=False)
@@ -70,7 +73,7 @@ def normalize_mi_ma(x, mi, ma, clip=False, eps=1e-20, dtype=np.float32):
     if clip:
         x = np.clip(x,0,1)
 
-    return x
+    return x.astype(np.float16) if half else x
 
 
 def normalize_minmse(x, target):
