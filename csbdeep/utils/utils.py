@@ -75,9 +75,9 @@ def normalize_mi_ma(x, mi, ma, clip=False, eps=1e-20, dtype=np.float32):
 
 def normalize_minmse(x, target):
     """Affine rescaling of x, such that the mean squared error to target is minimal."""
-    cov = np.cov(x.flatten(),target.flatten())
+    cov = np.cov(x.ravel(),target.ravel())
     alpha = cov[0,1] / (cov[0,0]+1e-10)
-    beta = target.mean() - alpha*x.mean()
+    beta = target.mean(dtype=cov.dtype) - alpha*x.mean(dtype=cov.dtype)
     return alpha*x + beta
 
 
