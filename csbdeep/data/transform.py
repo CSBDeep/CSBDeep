@@ -323,7 +323,7 @@ def permute_axes(axes):
                 x = move_image_axes(x, axes_in, axes, True)
                 y = move_image_axes(y, axes_in, axes, True)
                 if mask is not None:
-                    mask = move_image_axes(mask, axes_in, axes)
+                    mask = move_image_axes(mask, axes_in, axes, True)
             yield x, y, axes, mask
 
     return Transform('Permute axes to %s' % axes, _generator, 1)
